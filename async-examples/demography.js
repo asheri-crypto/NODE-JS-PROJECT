@@ -52,3 +52,22 @@ getCountries("Africa",(error,countries)=>{
 })
 })
 
+
+function getCountriesPromise(continent){
+    return new Promise((resolve,reject)=>{
+setTimeout(() => {
+        const countries =[
+        {continent:continent,code:250,name:"Rwanda"},
+        {continent:continent,code:254,name:"Kenya"},
+    ]
+    resolve(countries)
+    }, 3000);
+    })
+}
+
+async function displayMyPromise(){
+    let countries = await getCountriesPromise("Africa")
+    console.log("new approach:",countries)
+}
+displayMyPromise()
+
