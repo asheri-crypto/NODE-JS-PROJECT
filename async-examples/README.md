@@ -15,6 +15,7 @@ All examples use the GitHub API to:
 - `1-callbacks.js` - Demonstrates callback hell with nested callbacks
 - `2-promises.js` - Shows how Promises solve callback hell
 - `3-async-await.js` - Demonstrates the clean async/await syntax
+- `4-parallel-promises.js` - Demonstrates parallel execution with Promise.all()
 
 ## Running the Examples
 
@@ -29,6 +30,9 @@ node async-examples/2-promises.js [username]
 
 # Async/Await example
 node async-examples/3-async-await.js [username]
+
+# Parallel Promises example (shows sequential vs parallel execution)
+node async-examples/4-parallel-promises.js [username]
 ```
 
 ### Default username
@@ -148,9 +152,29 @@ const [user, repos] = await Promise.all([
 1. Start with `1-callbacks.js` to understand the problem
 2. Move to `2-promises.js` to see the solution
 3. Finish with `3-async-await.js` to see the modern approach
+4. Explore `4-parallel-promises.js` to learn about parallel execution and performance optimization
+
+## Parallel Execution
+
+The `4-parallel-promises.js` file demonstrates:
+
+- **Sequential Execution**: Operations run one after another (slower)
+  - Total time = sum of all operation times
+  - Example: 500ms + 500ms + 500ms = 1500ms
+
+- **Parallel Execution**: Operations run simultaneously (faster)
+  - Total time = longest operation time
+  - Example: max(500ms, 500ms, 500ms) = 500ms
+
+- **Mixed Execution**: Some sequential, some parallel (practical approach)
+  - Use when some operations depend on others
+
+- **Error Handling**: 
+  - `Promise.all()` - fails fast if any promise rejects
+  - `Promise.allSettled()` - waits for all promises regardless of success/failure
 
 ## Notes
 
-- All examples use Node.js built-in `https` module (no external dependencies)
-- GitHub API has rate limits (60 requests/hour for unauthenticated requests)
+- All examples use `setTimeout` with hardcoded data (no network required)
+- No external dependencies needed
 - These are educational examples - in production, you'd want better error handling and retry logic
