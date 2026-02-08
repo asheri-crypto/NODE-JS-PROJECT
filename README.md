@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # School Management Information System (MIS)
 
 A Node.js REST API for managing schools, levels, classes, students, teachers, and courses.
@@ -203,3 +204,6 @@ Edit `config/default.json` to customize:
 
 ISC
 
+=======
+# NODE-JS-PROJECT
+>>>>>>> 77ce05a6ebbcd5157f94f56332fb195ed200774e
